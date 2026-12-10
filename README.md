@@ -310,3 +310,68 @@ The strongest endpoint evidence relates to 74.207.235.70, which was confirmed as
 | Defense Evasion     | T1070.004 - File Deletion                                              | Temporary files and files matching .install.pid* were deleted.                                                         |
 | Execution           | T1059.004 - Unix Shell                                                | Shell commands launched background processes and modified executable search paths.                                      |
 
+## 9. Response Actions Taken
+
+The investigation reviewed Process Creation, Network, File Creation, Logon, and Device Events to understand the activity on MTS-Web. The identified IOCs were also searched across the entire network to check for signs of related activity on other devices. The investigation period was extended to cover one month before the incident through the current date to determine whether the activity had occurred earlier or continued after the initial detection.
+
+## 10. Recommendations
+
+- Restrict remote SSH access: Review the successful SSH connection and identify its original source IP address. Restrict SSH access to approved management addresses and disable direct root login where operationally possible.
+- Reset privileged credentials: Rotate the root account password and any credentials that may have been exposed. Review SSH keys and remove unauthorized keys.
+- Investigate the suspicious file wpcheck.
+- Review system library configuration: Inspect /etc/ld.so.preload for unauthorized entries and verify its contents against a trusted baseline. Restore appropriate file protection settings after confirming the correct configuration.
+- Review scheduled-task configuration: Inspect /etc/crontab and /var/spool/cron/ for unauthorized changes, unfamiliar entries, and unexpected scheduled execution.
+- Investigate network activity: Review firewall, DNS, proxy, and network connection logs for communication with the identified IP addresses.
+- Review the Azure Monitor Agent: Verify the integrity of the installed Azure Monitor Agent files and confirm that its Python execution path and related components have not been modified.
+- Check for persistence: Inspect systemd services, timers, cron jobs, SSH authorized keys, startup scripts, and other Linux startup locations for unauthorized entries.
+- Conduct a full security assessment: Perform a comprehensive review of the server for additional suspicious files, unauthorized accounts, unexpected services, and modifications to system configuration.
+- Consider server rebuilding: If system integrity cannot be established, consider rebuilding MTS-Web from a trusted image and restoring only verified data and configurations.
+- Improve monitoring: Create detections for suspicious execution from /tmp, unexpected LD_PRELOAD use, executable files masquerading as system utilities, changes to /etc/ld.so.preload, and unusual root-level SSH activity.
+
+## 11. Conclusion
+
+The investigation identified suspicious activity with root-level privileges on MTS-Web following a successful SSH connection on 5 December 2026. The activity involved running suspicious programs, changing system settings, using custom libraries, and replacing the expected Python executable with a suspicious file when launching the Azure Monitor Agent's metrics collection script. Changes to the root user's scheduled tasks and login profile also indicated attempts to maintain automatic execution.
+
+The suspicious activity attempted to communicate with four external IP addresses, although successful connections were not confirmed. Microsoft Defender Antivirus detected and quarantined javavm64.
+
+The source of the SSH connection, the full extent of the compromise, and whether unauthorized access remains active have not been established. MTS-Web should therefore be treated as a suspected compromised server until further investigation and remediation are completed.
+
+## Appendix A: Indicators of Compromise (IOCs)
+
+**Directories and Files**
+
+- /tmp/wpcheck
+- /tmp/httpd
+- /tmp/javavm64
+- /tmp/.perf.c/
+- /tmp/.perf.c/python3
+- /tmp/tmp.7ZmpJTp2Bm
+- /usr/lib/libfsnldev.so
+- /tmp/libwxfhrvyu.so
+- /tmp/libwxkwdtpg.so
+- /tmp/lwtr
+- /tmp/.install.pid*
+- /etc/ld.so.preload
+- /var/spool/cron/
+- /etc/crontab
+- /root/.config/cron/perfcc
+- /usr/bin/perfcc
+- /etc/cron.hourly/perfclean
+- /etc/cron.daily/perfclean
+
+**IP Addresses**
+
+- 74.207.235.70
+- 165.227.37.172
+- 188.214.132.18
+- 192.42.116.151
+- 141.227.149.119
+- 192.42.116.145
+
+**Hashes**
+
+- Dcf8083121c9a15ea4f0f724d3f6d968ea8de7644021afa4bc07d22bc838c438
+
+## Appendix B: Technical Evidence & Screenshots
+
+**Initial Access**
