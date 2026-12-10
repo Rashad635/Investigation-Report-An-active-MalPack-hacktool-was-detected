@@ -378,6 +378,7 @@ The source of the SSH connection, the full extent of the compromise, and whether
 <img width="1852" height="230" alt="Initial Access" src="https://github.com/user-attachments/assets/1d3e4935-34ac-43ef-9003-d50bd65e45a8" />
 
 KQL
+```
 DeviceProcessEvents
 | where Timestamp between (datetime(2026-12-05 00:00:00) .. datetime(2026-12-05 23:59:59))
 | where DeviceName == "mts-web"
@@ -385,12 +386,13 @@ DeviceProcessEvents
 | where InitiatingProcessCommandLine contains "sshd"
 | project Timestamp, DeviceName, InitiatingProcessAccountName, ProcessCommandLine, InitiatingProcessCommandLine
 | sort by Timestamp asc
-
+```
 **2. Processes Created by httpd**
 <img width="1845" height="837" alt="Process created by httpd" src="https://github.com/user-attachments/assets/67410005-53f1-4fe7-a373-a91d1ab77bcd" />
 <img width="1847" height="576" alt="Process created by httpd2" src="https://github.com/user-attachments/assets/6c28541a-92b7-4144-8848-7d13b8c16d97" />
 
 KQL
+```
 DeviceProcessEvents
 | where Timestamp between (datetime(2026-12-05 00:00:00) .. datetime(2026-12-06 23:59:59))
 | where DeviceName == "mts-web"
@@ -398,12 +400,13 @@ DeviceProcessEvents
 | search "httpd"
 | project Timestamp, FileName, SHA256, FolderPath, InitiatingProcessFolderPath, InitiatingProcessAccountName, ProcessCommandLine, InitiatingProcessCommandLine
 | sort by Timestamp asc
-
+```
 **3. Processes Created by paython3**
 <img width="1847" height="836" alt="Process created by python3" src="https://github.com/user-attachments/assets/f00aecf0-4ed5-422a-b5bb-17e8307a3429" />
 <img width="1822" height="696" alt="Process created by python3" src="https://github.com/user-attachments/assets/774401fc-48e5-4228-a95e-b87e1ce1db3d" />
 
 KQL
+```
 DeviceProcessEvents
 | where Timestamp between (datetime(2026-12-05 00:00:00) .. datetime(2026-12-06 23:59:59))
 | where DeviceName == "mts-web"
@@ -411,12 +414,13 @@ DeviceProcessEvents
 | search "python3"
 | project Timestamp, FileName, SHA256, FolderPath, InitiatingProcessFolderPath, InitiatingProcessAccountName, ProcessCommandLine, InitiatingProcessCommandLine
 | sort by Timestamp asc
-
+```
 **4. Processes created by javavm64**
 <img width="1846" height="857" alt="Process created by javavm64" src="https://github.com/user-attachments/assets/54d087e2-8e0f-43b5-99b5-6f1f773d1c0c" />
 <img width="1840" height="162" alt="Process created by javavm64" src="https://github.com/user-attachments/assets/fa95512e-20c2-44ad-b810-73323b6798de" />
 
 KQL
+```
 DeviceProcessEvents
 | where Timestamp between (datetime(2026-12-05 00:00:00) .. datetime(2026-12-06 23:59:59))
 | where DeviceName == "mts-web"
@@ -424,41 +428,44 @@ DeviceProcessEvents
 | search "javavm64"
 | project Timestamp, FileName, SHA256, FolderPath, InitiatingProcessFolderPath, InitiatingProcessAccountName, ProcessCommandLine, InitiatingProcessCommandLine
 | sort by Timestamp asc
-
+```
 **5. Files Created**
 <img width="1851" height="816" alt="Files Created" src="https://github.com/user-attachments/assets/6c2d0f56-9fc8-4de2-bf52-ff7c902b1112" />
 <img width="1846" height="495" alt="Files Created2" src="https://github.com/user-attachments/assets/2ab89312-0478-481d-bd8c-c74534708390" />
 
 KQL
+```
 DeviceFileEvents
 | where Timestamp between (datetime(2026-12-05 00:00:00) .. datetime(2026-12-05 23:59:59))
 | where DeviceName == "mts-web"
 | where ActionType == "FileCreated"
 | project Timestamp, DeviceName, ActionType, FileName, FolderPath, InitiatingProcessFolderPath, InitiatingProcessAccountName, InitiatingProcessCommandLine, InitiatingProcessParentFileName
 | sort by Timestamp asc
-
+```
 **6. Files deleted**
 <img width="1850" height="442" alt="Deleted files" src="https://github.com/user-attachments/assets/e360b7c3-4d1c-49d9-a317-056591fab2a3" />
 
 KQL
+```
 DeviceFileEvents
 | where Timestamp between (datetime(2026-12-05 00:00:00) .. datetime(2026-12-05 23:59:59))
 | where DeviceName == "mts-web"
 | where ActionType == "FileDeleted"
 | project Timestamp, DeviceName, ActionType, FileName, FolderPath, InitiatingProcessFolderPath, InitiatingProcessAccountName, InitiatingProcessCommandLine, InitiatingProcessParentFileName
 | sort by Timestamp asc
-
+```
 **7. Network Connections Initiated by python3**
 <img width="1846" height="442" alt="python3 network connections" src="https://github.com/user-attachments/assets/8de4f8dc-e2e0-46d8-bab6-64d8995619e1" />
 
 KQL
+```
 DeviceNetworkEvents
 | where Timestamp between (datetime(2026-12-05 00:00:00) .. datetime(2026-12-05 23:59:59))
 | where DeviceName == "mts-web"
 | where InitiatingProcessFileName == "python3"
 | project Timestamp, InitiatingProcessFileName, ActionType, RemoteIP, RemotePort, Protocol, RemoteIPType, InitiatingProcessFolderPath
 | sort by Timestamp asc
-
+```
 ## Appendix C: Threat Intelligence Findings Screenshots
 
 **1. httpd**
