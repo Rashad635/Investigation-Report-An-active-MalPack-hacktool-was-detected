@@ -1,5 +1,5 @@
 # Investigation Report: An active 'MalPack' hacktool was detected
-#
+
 ## Alert Information
 
 | **Field**          | **Details**                               |
@@ -129,10 +129,10 @@ The exact objective remains unknown. However, the activity suggests an attempt t
 
 - Restrict remote SSH access: Review the successful SSH connection and identify its original source IP address. Restrict SSH access to approved management addresses and disable direct root login where operationally possible.
 - Reset privileged credentials: Rotate the root account password and any credentials that may have been exposed. Review SSH keys and remove unauthorized keys.
-- Investigate the suspicious file wpcheck.
+- Investigate the suspicious wpcheck file. Available telemetry did not establish its source or creation timestamp.
 - Review system library configuration: Inspect /etc/ld.so.preload for unauthorized entries and verify its contents against a trusted baseline. Restore appropriate file protection settings after confirming the correct configuration.
 - Review scheduled-task configuration: Inspect /etc/crontab and /var/spool/cron/ for unauthorized changes, unfamiliar entries, and unexpected scheduled execution.
-- Investigate network activity: Review firewall, DNS, proxy, and network connection logs for communication with the identified IP addresses.
+- Investigate network activity by reviewing firewall, DNS, and proxy logs to identify domains associated with the identified IP addresses. Available network telemetry confirmed the connection status of these IP addresses. And also assess whether the IP addresses and domains require blocking.
 - Review the Azure Monitor Agent: Verify the integrity of the installed Azure Monitor Agent files and confirm that its Python execution path and related components have not been modified.
 - Check for persistence: Inspect systemd services, timers, cron jobs, SSH authorized keys, startup scripts, and other Linux startup locations for unauthorized entries.
 - Conduct a full security assessment: Perform a comprehensive review of the server for additional suspicious files, unauthorized accounts, unexpected services, and modifications to system configuration.
