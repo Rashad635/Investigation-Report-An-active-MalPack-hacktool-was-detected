@@ -36,19 +36,25 @@
 - /tmp/javavm64
 - /tmp/.perf.c/
 - /tmp/.perf.c/python3
+- /tmp/.perf.c/perfctl
 - /tmp/tmp.7ZmpJTp2Bm
 - /usr/lib/libfsnldev.so
 - /tmp/libwxfhrvyu.so
 - /tmp/libwxkwdtpg.so
+- /usr/lib/libgcwrap.so
+- /usr/bin/.local/bin/htop
+- /usr/bin/.local/bin/crontab
 - /tmp/lwtr
-- /tmp/.install.pid*
+- /tmp/lgctr
+- /tmp/lgctr2
+- /tmp/.install.pid
 - /etc/ld.so.preload
 - /var/spool/cron/
-- /etc/crontab
 - /root/.config/cron/perfcc
 - /usr/bin/perfcc
 - /etc/cron.hourly/perfclean
 - /etc/cron.daily/perfclean
+- /etc/crontab
 
 **IP Addresses**
 - 74[.]207[.]235[.]70
@@ -59,7 +65,11 @@
 - 192[.]42[.]116[.]145
 
 **Hashes**
-- Dcf8083121c9a15ea4f0f724d3f6d968ea8de7644021afa4bc07d22bc838c438
+- 4eda8c243c1c359890c7f814d2d9fcfa2812fa1f
+- 61f5e3e6e8dec0a03f61dc39c5549a237f709296
+- 000e9c4b97a131e8bff0feb82e577ff09756a85a
+- 6dff8a300095eb8cbe3eb36b564f87ca23343618
+- cbab50bea29b5677e8b6c3d67b0661c3ad930447
 
 ## Investigation
 
