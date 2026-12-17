@@ -135,7 +135,8 @@ The exact objective remains unknown. However, the activity suggests an attempt t
 | Persistence | T1546.004 - Unix Shell Configuration Modification | Modified /root/.profile to execute /bin/perfcc when the root user logs in. |
 | Stealth | T1070.004 - File Deletion | Temporary files and files matching .install.pid* were deleted. |
 | Execution | T1059.004 - Unix Shell | Shell commands launched background processes and modified executable search paths. |
-| Persistence | T1053.003 - Scheduled Task/Job: Cron | Cron launches a shell command, indicating execution through a scheduled task. |
+| Persistence | T1053.003 - Scheduled Task/Job: Cron | The cron daemon (`/usr/sbin/cron -f -P`) launched a shell command that created or overwrote `/tmp/wttwe2` with the value `1`. The command was associated with SSH authentication activity. |
+| Execution | T1059.004 - Unix Shell | A shell command executed `echo 1|cat > /tmp/wttwe2` to create or overwrite the marker file. |
 
 ## Recommendations
 
