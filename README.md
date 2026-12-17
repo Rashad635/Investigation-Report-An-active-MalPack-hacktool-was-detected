@@ -47,6 +47,7 @@
 - /tmp/lwtr
 - /tmp/lgctr
 - /tmp/lgctr2
+- /tmp/wttwe2
 - /tmp/.install.pid
 - /etc/ld.so.preload
 - /var/spool/cron/
@@ -143,6 +144,7 @@ The exact objective remains unknown. However, the activity suggests an attempt t
 - Review system library configuration: Inspect /etc/ld.so.preload for unauthorized entries and verify its contents against a trusted baseline. Restore appropriate file protection settings after confirming the correct configuration.
 - Investigate network activity by reviewing firewall, DNS, and proxy logs to identify domains associated with the identified IP addresses. Available network telemetry confirmed the connection status of these IP addresses. And also assess whether the IP addresses and domains require blocking.
 - Review the Azure Monitor Agent: Verify the integrity of the installed Azure Monitor Agent files and confirm that its Python execution path and related components have not been modified.
+- Remove unauthorized files created during the suspicious activity.
 - Check for persistence mechanisms: Inspect systemd services, timers, cron configurations (/etc/crontab and /var/spool/cron/), SSH authorized keys, startup scripts, and other Linux startup locations for unauthorized changes or entries. This is necessary because two persistence mechanisms were identified during the investigation, and direct server inspection may reveal additional entries or related activity that was not captured or forwarded.
 - Conduct a full security assessment: Perform a comprehensive review of the server for additional suspicious files, unauthorized accounts, unexpected services, and modifications to system configuration.
 - Consider server rebuilding: If system integrity cannot be established, consider rebuilding MTS-Web from a trusted image and restoring only verified data and configurations.
