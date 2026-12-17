@@ -119,22 +119,23 @@ The exact objective remains unknown. However, the activity suggests an attempt t
 
 ## MITRE ATT&CK Mapping
 
-| Tactic              | Technique                                                             | Evidence                                                                                                                |
+| Tactic | Technique | Evidence |
 |---------------------|-----------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------|
-| Initial Access      | T1021.004 - Remote Services: SSH                                      | Successful remote SSH connection recorded on MTS-Web. The source IP and authorization status have not been established. |
-| Execution           | T1059.004 - Unix Shell                                                | Execution of /tmp/wpcheck and subsequent shell commands.                                                                |
-| Command and Control | T1105 - Ingress Tool Transfer                                         | curl downloaded a file from 74[.]207[.]235[.]70 and saved it as /tmp/httpd.                                             |
-| Discovery           | T1082 - System Information Discovery                                  | uname -m, getconf CLK_TCK, and getconf PAGESIZE retrieved system information.                                           |
-| Discovery           | T1049 - System Network Connections Discovery                          | The script read /proc/net/tcp to inspect TCP connection information.                                                   |
-| Defense Evasion     | T1036 - Masquerading                                                  | A copy of the suspicious executable was placed in /tmp/.perf.c/ and named python3.                                      |
-| Defense Evasion     | T1574.006 - Dynamic Linker Hijacking                                  | Custom shared libraries were supplied through LD_PRELOAD when launching multipathd.                                     |
-| Defense Evasion     | T1222.002 - Linux and Mac File and Directory Permissions Modification | File protection attributes were changed on /tmp, cron-related locations, and /etc/ld.so.preload.                        |
-| Defense Evasion     | T1036 - Masquerading                                                  | Copied an executable to /lib/libfsnldev.so, using a filename resembling a shared library.                               |
-| Defense Evasion     | T1070.006 - Timestomp                                                  | Changed file timestamps on /bin/perfcc and /root/.profile to match /bin/sh.                                             |
-| Persistence         | T1053.003 - Cron                                                      | Scheduled /root/.config/cron/perfcc to run automatically every hour.                                                    |
-| Persistence         | T1546.004 - Unix Shell Configuration Modification                     | Modified /root/.profile to execute /bin/perfcc when the root user logs in.                                              |
-| Defense Evasion     | T1070.004 - File Deletion                                              | Temporary files and files matching .install.pid* were deleted.                                                         |
-| Execution           | T1059.004 - Unix Shell                                                | Shell commands launched background processes and modified executable search paths.                                      |
+| Initial Access | T1021.004 - Remote Services: SSH | Successful remote SSH connection recorded on MTS-Web. The source IP and authorization status have not been established. |
+| Execution | T1059.004 - Unix Shell | Execution of /tmp/wpcheck and subsequent shell commands. |
+| Command and Control | T1105 - Ingress Tool Transfer | curl downloaded a file from 74[.]207[.]235[.]70 and saved it as /tmp/httpd. |
+| Discovery | T1082 - System Information Discovery | uname -m, getconf CLK_TCK, and getconf PAGESIZE retrieved system information. |
+| Discovery | T1049 - System Network Connections Discovery | The script read /proc/net/tcp to inspect TCP connection information. |
+| Stealth | T1036 - Masquerading | A copy of the suspicious executable was placed in /tmp/.perf.c/ and named python3. |
+| Execution | T1574.006 - Dynamic Linker Hijacking | Custom shared libraries were supplied through LD_PRELOAD when launching multipathd. |
+| Defense Impairment | T1222.002 - Linux and Mac File and Directory Permissions Modification | File protection attributes were changed on /tmp, cron-related locations, and /etc/ld.so.preload. |
+| Stealth | T1036 - Masquerading | Copied an executable to /lib/libfsnldev.so, using a filename resembling a shared library. |
+| Stealth | T1070.006 - Timestomp | Changed file timestamps on /bin/perfcc and /root/.profile to match /bin/sh. |
+| Persistence | T1053.003 - Scheduled Task/Job: Cron | Scheduled /root/.config/cron/perfcc to run automatically every hour. |
+| Persistence | T1546.004 - Unix Shell Configuration Modification | Modified /root/.profile to execute /bin/perfcc when the root user logs in. |
+| Stealth | T1070.004 - File Deletion | Temporary files and files matching .install.pid* were deleted. |
+| Execution | T1059.004 - Unix Shell | Shell commands launched background processes and modified executable search paths. |
+| Persistence | T1053.003 - Scheduled Task/Job: Cron | Cron launches a shell command, indicating execution through a scheduled task. |
 
 ## Recommendations
 
