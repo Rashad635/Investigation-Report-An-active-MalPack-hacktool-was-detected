@@ -76,7 +76,7 @@
 
 On 5 December 2026, an unknown source gained root-level SSH access to the Linux server MTS-Web and executed suspicious scripts. The activity involved downloading and running a file linked to the Perfctl (a Linux malware family known for crypto mining and proxy jacking), modifying system settings, and creating scheduled tasks to maintain persistence. The process also attempted to contact external IP addresses, although successful connections were not confirmed. Microsoft Defender Antivirus detected and quarantined a related file, javavm64.
 
-The SSH source, full extent of the compromise, and effectiveness of persistence mechanisms remain unresolved. The server should be treated as potentially compromised pending further investigation.
+A domain-wide investigation found no related activity on other systems. The SSH source, full extent of the compromise, and effectiveness of persistence mechanisms remain unresolved. The server should be treated as potentially compromised pending further investigation.
 
 ## The 5 Ws and How
 
@@ -158,7 +158,7 @@ The investigation identified suspicious activity with root-level privileges on M
 
 The suspicious activity attempted to communicate with four external IP addresses, although successful connections were not confirmed. Microsoft Defender Antivirus detected and quarantined javavm64.
 
-The source of the SSH connection, the full extent of the compromise, and whether unauthorized access remains active have not been established. MTS-Web should therefore be treated as a suspected compromised server until further investigation and remediation are completed.
+A domain-wide investigation found no related activity on other systems. The source of the SSH connection, the full extent of the compromise, and whether unauthorized access remains active have not been established. MTS-Web should therefore be treated as a suspected compromised server until further investigation and remediation are completed.
 
 ## Appendix A: Technical Evidence & Screenshots
 
