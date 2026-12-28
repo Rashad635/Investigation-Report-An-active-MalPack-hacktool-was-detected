@@ -6,7 +6,7 @@
 |--------------------|-------------------------------------------|
 | Alert Name         | An active 'MalPack' hacktool was detected |
 | Alert ID           | dade5a4348-06f6-45bd-a0e6-0bef1430c547_1  |
-| Severity           | Medium                                    |
+| Severity           | High                                    |
 | Status             | Escalated                                 |
 | Analyst            | Mohammed Rashad Abdallah                  |
 | Date               | 2026-12-05                                |
